@@ -1,0 +1,37 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: digital-mall-backend
+  datasource:
+    # 请按本机 MySQL 的账号密码修改；数据库需先执行 sql/digital_mall.sql
+    url: jdbc:mysql://localhost:3306/digital_mall?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+# 自定义 JWT 配置
+jwt:
+  # 生产环境请替换为更长的随机字符串，并通过环境变量注入
+  secret: digital-mall-secret-key-2026-very-long
+  # 令牌有效期（毫秒），默认 2 小时
+  expiration: 7200000
+  header: Authorization
+
+logging:
+  level:
+    com.example.mall: debug
